@@ -1,0 +1,33 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Data, model weights and translated instructions (licensing: never commit)
+data/
+runs/
+*.jsonl
+*.jsonl.gz
+*.progress
+*.parquet
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.bz2
+hf-cache/
+lid.176.bin
+
+# Logs / tooling
+*.log
+tensorboard/
+wandb/

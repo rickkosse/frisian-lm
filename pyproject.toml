@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frisian-lm"
+version = "0.1.0"
+description = "Data, training and evaluation pipeline for West Frisian (Frysk) language models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Install only what a step needs, e.g.  pip install -e ".[data]"
+data = ["datasets", "datasketch", "fasttext-wheel", "tqdm", "requests", "huggingface_hub"]
+sft = ["anthropic>=1.0", "datasets", "fasttext-wheel", "tqdm", "python-dotenv"]
+eval = ["torch", "transformers", "accelerate", "bitsandbytes", "fasttext-wheel"]
+tokens = ["tokenizers", "huggingface_hub"]
+bt = ["torch", "transformers", "sentencepiece", "datasets", "fasttext-wheel", "tqdm"]
+train = ["unsloth", "trl", "peft", "transformers", "datasets", "accelerate",
+         "bitsandbytes", "fasttext-wheel", "tqdm", "huggingface_hub"]
+dev = ["pytest", "ruff", "datasketch"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long log/help strings are fine
+
+[tool.ruff.lint.isort]
+known-first-party = ["frisian_lm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts/data", "scripts/sft", "scripts/eval", "scripts/tools"]
